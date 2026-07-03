@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Now | Live Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Search Bar -->
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Search for a city..." autocomplete="off" />
+      <button id="searchBtn" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5L20.49 19l-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Fetching weather...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMsg" class="error hidden">
+      <p>⚠️ City not found. Please try again.</p>
+    </div>
+
+    <!-- Weather Card -->
+    <div id="weatherCard" class="weather-card hidden">
+      <div class="location">
+        <h1 id="cityName">City</h1>
+        <p id="dateTime">Date</p>
+      </div>
+
+      <div class="main-info">
+        <div class="icon" id="weatherIcon">☀️</div>
+        <div class="temp" id="temperature">--°C</div>
+      </div>
+
+      <p class="condition" id="condition">--</p>
+
+      <div class="details">
+        <div class="detail-box">
+          <span class="detail-label">Humidity</span>
+          <span class="detail-value" id="humidity">--%</span>
+        </div>
+        <div class="detail-box">
+          <span class="detail-label">Wind Speed</span>
+          <span class="detail-value" id="wind">-- km/h</span>
+        </div>
+        <div class="detail-box">
+          <span class="detail-label">Feels Like</span>
+          <span class="detail-value" id="feelsLike">--°C</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Default / Welcome State -->
+    <div id="welcomeMsg" class="welcome">
+      <div class="welcome-icon">🌤️</div>
+      <p>Search a city to see live weather updates</p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
